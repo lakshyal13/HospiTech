@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HospiTech 5 — Remote Patient Vitals Monitor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">HospiTech<span>v5.0</span></div>
+
+  <div class="nav-links">
+    <div class="nav-link active" onclick="setPage('dashboard')">Dashboard</div>
+    <div class="nav-link" onclick="setPage('patients')">Patients</div>
+    <div class="nav-link" onclick="setPage('vitals-entry')">Add Vitals</div>
+    <div class="nav-link" onclick="setPage('add-patient')">Add Patient</div>
+  </div>
+
+  <div class="nav-user">
+    <div class="nav-avatar">Dr</div>
+    <span>Dr. Lakshya</span>
+  </div>
+</nav>
+
+<div class="app-body">
+
+<!-- SIDEBAR -->
+<aside>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Monitor</div>
+
+    <div class="sidebar-item active" onclick="setPage('dashboard'); setSidebarActive(this)">
+      ⊞ Overview
+    </div>
+
+    <div class="sidebar-item" onclick="setPage('patients'); setSidebarActive(this)">
+      ♡ All Patients
+      <span id="sb-count">0</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Actions</div>
+
+    <div class="sidebar-item" onclick="setPage('vitals-entry'); setSidebarActive(this)">
+      + Add Vitals
+    </div>
+
+    <div class="sidebar-item" onclick="setPage('add-patient'); setSidebarActive(this)">
+      ✦ Add Patient
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Alerts</div>
+
+    <div class="sidebar-item" style="color:red;">
+      ⚠ Critical
+      <span id="crit-count">0</span>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+
+  <h2>Doctor Dashboard</h2>
+
+  <div>
+    Total Patients: <span id="total-patients">0</span> |
+    Critical: <span id="critical-count">0</span> |
+    Stable: <span id="stable-count">0</span>
+  </div>
+
+  <table id="patients-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age/Gender</th>
+        <th>Contact</th>
+        <th>BP</th>
+        <th>O2</th>
+        <th>Sugar</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <!-- ✅ IMPORTANT FIX -->
+    <tbody id="patient-tbody"></tbody>
+  </table>
+
+</div>
+
+<!-- PATIENTS PAGE -->
+<div class="page" id="page-patients">
+
+  <h2>All Patients</h2>
+
+  <!-- ✅ FIXED ID -->
+  <div class="patient-grid" id="patient-grid-container"></div>
+
+</div>
+
+<!-- ADD VITALS -->
+<div class="page" id="page-vitals-entry">
+
+  <h2>Add Vitals</h2>
+
+  <!-- ✅ IMPORTANT -->
+  <select id="vitals-patient-select">
+    <option value="">Select Patient</option>
+  </select>
+
+ <input type="text" id="v-bp" placeholder="BP (e.g. 120/80)">
+<input type="number" id="v-o2" placeholder="O2 % (e.g. 98)" min="70" max="100">
+<input type="number" id="v-sugar" placeholder="Sugar mg/dL (e.g. 90)" min="50" max="400">
+<input type="number" id="v-hr" placeholder="Heart Rate bpm (e.g. 75)" min="30" max="200">
+<input type="text" id="v-notes" placeholder="Notes (optional)">
+
+  <button onclick="submitVitals()">Submit</button>
+  <button onclick="clearVitalsForm()">Clear</button>
+
+  <!-- ✅ SUCCESS -->
+  <div id="vitals-success" style="display:none;">Vitals Added</div>
+
+</div>
+
+<!-- ADD PATIENT -->
+<div class="page" id="page-add-patient">
+
+  <h2>Add Patient</h2>
+
+  <input type="text" id="np-name" placeholder="Name">
+  <input type="number" id="np-age" placeholder="Age">
+
+  <select id="np-gender">
+    <option value="">Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+  </select>
+
+  <input type="text" id="np-contact" placeholder="Contact">
+  <input type="text" id="np-blood" placeholder="Blood Group">
+  <input type="text" id="np-ward" placeholder="Ward">
+  <input type="text" id="np-diagnosis" placeholder="Diagnosis">
+
+  <button onclick="addPatient()">Add Patient</button>
+  <button onclick="clearPatientForm()">Clear</button>
+
+  <button class="btn btn-danger btn-sm" onclick="deletePatient('${p._id}')">Delete</button>
+  <!-- ✅ SUCCESS -->
+  <div id="patient-success" style="display:none;">Patient Added</div>
+
+</div>
+
+<!-- VITALS MODAL -->
+<div class="modal-overlay" id="vitals-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div class="modal-title">Patient Vitals</div>
+
+    <!-- IMPORTANT -->
+    <div id="modal-vitals-list"></div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- SCRIPT (IMPORTANT: KEEP AT BOTTOM) -->
+<script src="script.js"></script>
+
+</body>
+</html>
